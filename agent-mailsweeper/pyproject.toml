@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mailsweeper"
+version = "0.1.0"
+description = "Agente que limpia tu correo (IMAP u Outlook): detecta publicidad, spam y phishing con Claude."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.18",
+    "imapclient>=3.0",
+    "python-dotenv>=1.0",
+    "pydantic>=2.0",
+    "pywin32>=306; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+mailsweeper = "mailsweeper.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

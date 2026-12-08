@@ -1,0 +1,50 @@
+# Copia este archivo a config.toml y ajústalo. Las credenciales van en .env, no aquí.
+
+[imap]
+# Carpetas a revisar.
+folders = ["INBOX"]
+# Papelera: vacío = detectarla automáticamente (\Trash, "[Gmail]/Trash", "Papelera"...).
+trash_folder = ""
+# Los mensajes más grandes que esto (bytes) se analizan solo por sus cabeceras.
+max_message_bytes = 2000000
+
+[scan]
+# Máximo de correos nuevos por carpeta en cada ejecución.
+limit = 50
+# Solo correos de los últimos N días.
+since_days = 30
+unread_only = false
+# Nunca tocar correos marcados con estrella / bandera.
+skip_flagged = true
+
+[classifier]
+model = "claude-opus-5-5"
+# low | medium | high: "low" basta para clasificar y es lo más barato.
+effort = "low"
+# Peticiones a Claude en paralelo.
+workers = 4
+# Caracteres del cuerpo que se envían a Claude.
+max_body_chars = 6000
+# Por debajo de esta confianza no se mueve nada: queda para revisión manual.
+min_confidence = 0.80
+# Modelo para CLAUDE_BACKEND=max (vacío = el mismo que `model`). Uno más ligero,
+# p. ej. "claude-sonnet-5-5", gasta menos de los límites de tu plan.
+max_model = ""
+
+# Qué hacer con cada categoría: "none", "trash" o "move:<Carpeta/Sub>".
+[actions]
+phishing = "move:MailSweeper/Phishing"
+spam = "trash"
+publicidad = "trash"
+newsletter = "none"
+notificacion = "none"
+personal = "none"
+otro = "none"
+
+[lists]
+# Remitentes de confianza: nunca se tocan ni se envían a Claude.
+# Formatos: "persona@dominio.com", "@dominio.com" (dominio y subdominios).
+# Si el correo FALLA la autenticación (SPF/DKIM/DMARC) se ignora la lista y se analiza igual.
+allow = []
+# Remitentes que siempre son spam: van directo a la acción de "spam" sin consultar a Claude.
+block = []
